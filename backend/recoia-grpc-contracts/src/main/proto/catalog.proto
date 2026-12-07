@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package recoia;
+
+import "common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.catalog";
+
+// Exposé par catalog-service (port 9092)
+service CatalogGrpcService {
+  rpc ListActiveFormations (EmptyRequest) returns (FormationListResponse);
+  rpc GetFormationsByIds (FormationIdsRequest) returns (FormationListResponse);
+  rpc CountActiveFormations (EmptyRequest) returns (CountResponse);
+}
+
+message FormationIdsRequest {
+  repeated int64 ids = 1;
+}
+
+message FormationMessage {
+  int64 id = 1;
+  string title = 2;
+  string description = 3;
+  string category = 4;
+  repeated string keywords = 5;
+  string level = 6;
+  string modality = 7;
+  int32 duration_hours = 8;
+  string provider = 9;
+  string image_url = 10;
+  bool active = 11;
+}
+
+message FormationListResponse {
+  repeated FormationMessage formations = 1;
+}

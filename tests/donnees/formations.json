@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Observabilité des microservices",
+    "description": "Journaux, métriques et traces distribuées pour surveiller une architecture microservices.",
+    "category": "Réseaux & Cloud",
+    "level": "AVANCE",
+    "modality": "EN_LIGNE",
+    "durationHours": 20,
+    "provider": "Académie Zéralda Digital",
+    "language": "Français",
+    "keywords": ["microservices", "supervision", "DevOps"],
+    "imageUrl": "/images/categories/cloud.svg"
+  }
+]

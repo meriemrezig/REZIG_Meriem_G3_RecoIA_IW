@@ -1,0 +1,29 @@
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1180px; margin: 0 auto; padding: 56px 24px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.9rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 20px; }
+.intro p { font-size: 1.15rem; color: var(--ink-soft); margin-bottom: 28px; }
+figure { margin: 0; text-align: center; }
+figcaption { color: var(--ink-soft); font-size: .92rem; }
+svg { width: 100%; height: auto; max-width: 480px; }
+.grid path { stroke: var(--line); fill: none; }
+.axes { stroke: var(--ink-soft); stroke-width: 1.5; fill: none; }
+.angle { fill: rgba(242, 161, 0, .2); }
+.profile { stroke: var(--blue); stroke-width: 7; stroke-linecap: round; }
+.profile-head { fill: var(--blue); }
+.formation line { stroke: var(--amber); stroke-width: 7; stroke-linecap: round; }
+.formation path { fill: var(--amber); }
+/* un seul mouvement : la formation vient se rapprocher du profil */
+.formation { transform-origin: 40px 280px; animation: approach 1.4s .3s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes approach { from { transform: rotate(-24deg); } to { transform: rotate(0); } }
+text { font-family: var(--display); font-size: 17px; font-weight: 700; }
+.profile-label { fill: var(--blue); }
+.formation-label { fill: #8a5b00; }
+.theta { fill: var(--ink); font-size: 24px; }
+
+.steps { background: var(--ink); color: #fff; padding: 48px max(24px, calc((100% - 1132px) / 2)); }
+.steps ol { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); padding: 0; margin: 24px 0 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; border-top: 3px solid var(--amber); padding-top: 14px; }
+.steps h3::before { content: counter(step) ". "; color: var(--amber); }
+.steps p { color: #cdd1f5; }
+.categories { margin-bottom: 24px; }
+
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 32px 16px; gap: 24px; } }

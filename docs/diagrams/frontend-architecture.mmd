@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph shell["Coquille de l'application (app.ts)"]
+        header["Header"]
+        sidebar["Sidebar selon le rôle"]
+        outlet["router-outlet"]
+    end
+
+    subgraph guards["Routage (app.routes.ts)"]
+        g1["guestGuard"]
+        g2["roleGuard ETUDIANT"]
+        g3["roleGuard ADMIN"]
+    end
+
+    subgraph pages["Pages chargées à la demande"]
+        pub["Publiques<br/>accueil, connexion,<br/>inscription"]
+        stu["Étudiant<br/>tableau de bord, catalogue,<br/>détail, recommandations,<br/>favoris, profil"]
+        adm["Administrateur<br/>tableau de bord, formations,<br/>formulaire, import,<br/>statistiques"]
+    end
+
+    subgraph shared["Composants réutilisables (shared/)"]
+        cards["formation-card<br/>recommendation-card<br/>affinity-gauge"]
+        actions["star-rating<br/>favorite-button<br/>feedback-buttons"]
+        forms["formation-filters<br/>profile-fields, tag-input<br/>confirm-dialog"]
+        charts["bar-chart, donut-chart<br/>trend-chart, stat-tile<br/>state-view, empty-state"]
+    end
+
+    subgraph core["Cœur (core/)"]
+        auth["AuthService<br/>session et jeton"]
+        interceptor["authInterceptor<br/>JWT, 401, 403"]
+        api["Services d'API<br/>catalog, interaction,<br/>recommendation, user"]
+        gql["AnalyticsService<br/>GraphQL"]
+    end
+
+    gateway["api-gateway :8080"]
+
+    shell --> guards --> pages
+    pub --> shared
+    stu --> shared
+    adm --> shared
+    pages --> core
+    shared --> core
+    api --> interceptor
+    gql --> interceptor
+    auth --- interceptor
+    interceptor -->|"HTTP"| gateway

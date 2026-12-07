@@ -1,0 +1,4 @@
+title;description;category;level;modality;durationHours;provider;language;keywords;imageUrl;videoUrl
+Analyse de données avec Julia;Manipuler, analyser et visualiser des données scientifiques avec le langage Julia.;Data Science & IA;DEBUTANT;EN_LIGNE;18;Institut Atlas du Numérique;Français;Julia|analyse de données|data science;/images/categories/data.svg;
+Sécuriser une API avec OAuth 2;"Authentification, autorisation et jetons JWT pour protéger une API REST ; étude de cas complète.";Cybersécurité;INTERMEDIAIRE;HYBRIDE;14;Campus Tassili Tech;Français;OAuth|JWT|API|sécurité web;/images/categories/security.svg;
+Ligne volontairement invalide;Cette ligne doit être refusée par l'import.;Développement Web;EXPERT;EN_LIGNE;10;Campus Tassili Tech;Français;test;;

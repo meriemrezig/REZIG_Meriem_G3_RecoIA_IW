@@ -1,0 +1,23 @@
+server:
+  port: 8084
+
+spring:
+  datasource:
+    url: ${RECO_DB_URL:jdbc:postgresql://localhost:5432/reco_db}
+    username: ${DB_USERNAME:recoia}
+    password: ${DB_PASSWORD:recoia}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none      # le schéma est géré par database/init/*.sql
+
+recoia:
+  grpc:
+    server:
+      port: 9094
+    client:
+      user: ${GRPC_USER_ADDRESS:localhost:9091}
+      catalog: ${GRPC_CATALOG_ADDRESS:localhost:9092}
+      interaction: ${GRPC_INTERACTION_ADDRESS:localhost:9093}

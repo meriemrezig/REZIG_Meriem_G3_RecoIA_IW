@@ -1,0 +1,15 @@
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (primary: mat.$blue-palette, theme-type: light),
+    typography: 'Instrument Sans Variable',
+    density: -1,
+  ));
+
+  // couleurs RecoIA appliquées aux jetons de Material
+  --mat-sys-primary: #3a3fd1;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-error: #b8324c;
+}

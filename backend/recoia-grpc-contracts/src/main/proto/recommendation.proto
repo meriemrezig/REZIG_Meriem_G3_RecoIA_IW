@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package recoia;
+
+import "common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.recommendation";
+
+// Exposé par recommendation-service (port 9094)
+service RecommendationGrpcService {
+  rpc GetRecommendationStats (LimitRequest) returns (RecommendationStatsResponse);
+}
+
+message RecommendationStatsResponse {
+  int64 total_recommendations = 1;   // couples (étudiant, formation) déjà recommandés
+  double average_score = 2;
+  repeated FormationCount most_recommended = 3;
+}

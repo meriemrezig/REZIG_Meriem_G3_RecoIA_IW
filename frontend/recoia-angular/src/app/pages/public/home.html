@@ -1,0 +1,75 @@
+<section class="hero">
+  <div class="intro">
+    <h1>Des formations qui pointent dans la même direction que vous</h1>
+    <p>RecoIA compare vos compétences et vos centres d'intérêt au contenu de chaque formation,
+      puis classe le catalogue pour vous.</p>
+    <div class="actions">
+      @if (auth.isLoggedIn()) {
+        <a mat-flat-button [routerLink]="auth.homeUrl()">Ouvrir mon espace</a>
+      } @else {
+        <a mat-flat-button routerLink="/inscription">Créer mon profil</a>
+        <a mat-stroked-button routerLink="/connexion">J'ai déjà un compte</a>
+      }
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 440 320" role="img"
+         aria-label="Deux flèches partant du même point : votre profil et une formation. Un petit angle signifie une forte proximité.">
+      <g class="grid">
+        <path d="M40 280H420M40 215H420M40 150H420M40 85H420M105 20V280M170 20V280M235 20V280M300 20V280M365 20V280" />
+      </g>
+      <path class="axes" d="M40 20V280H420" />
+      <path class="angle" d="M40 280 L158 237 A126 126 0 0 0 127 189 Z" />
+      <line class="profile" x1="40" y1="280" x2="376" y2="158" />
+      <path class="profile-head" d="M394 151 L367 150 L376 175 Z" />
+      <g class="formation">
+        <line x1="40" y1="280" x2="278" y2="31" />
+        <path d="M292 17 L264 28 L283 47 Z" />
+      </g>
+      <text x="300" y="226" class="profile-label">Votre profil</text>
+      <text x="82" y="52" class="formation-label">Une formation</text>
+      <text x="152" y="205" class="theta">θ</text>
+    </svg>
+    <figcaption>Plus l'angle θ est petit, plus la formation vous ressemble.</figcaption>
+  </figure>
+</section>
+
+<section class="steps" aria-labelledby="etapes">
+  <h2 id="etapes">Comment vos recommandations sont construites</h2>
+  <ol>
+    <li>
+      <h3>Vous décrivez votre profil</h3>
+      <p>Niveau, compétences, centres d'intérêt et préférences : ils forment votre vecteur de départ.</p>
+    </li>
+    <li>
+      <h3>Le moteur compare les textes</h3>
+      <p>La méthode TF-IDF pondère les mots importants, la similarité cosinus mesure la proximité avec chaque formation.</p>
+    </li>
+    <li>
+      <h3>Vos avis ajustent le classement</h3>
+      <p>Favoris, notes et réponses « Me convient » ou « Ne me convient pas » modifient les propositions suivantes.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="page" aria-labelledby="nouveautes">
+  <app-state-view [loading]="highlights.loading()" [error]="highlights.error()" (retry)="highlights.load()">
+    @if (highlights.data(); as data) {
+      <div class="page-head">
+        <div>
+          <h2 id="nouveautes">Dernières formations ajoutées</h2>
+          <p>{{ data.totalFormations }} formations dans {{ data.categories.length }} catégories.</p>
+        </div>
+      </div>
+      <ul class="tags categories" aria-label="Catégories">
+        @for (category of data.categories; track category.id) { <li class="tag">{{ category.name }}</li> }
+      </ul>
+      <div class="grid-cards">
+        @for (formation of data.latest; track formation.id) {
+          <app-formation-card [formation]="formation" [interactive]="false" />
+        }
+      </div>
+    }
+  </app-state-view>
+</section>

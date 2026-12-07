@@ -1,0 +1,17 @@
+flowchart LR
+    interaction["interaction-service"]
+    reco["recommendation-service"]
+    analytics["analytics-service"]
+    user["user-service<br/>:9091"]
+    catalog["catalog-service<br/>:9092"]
+    inter["interaction-service<br/>serveur :9093"]
+    recos["recommendation-service<br/>serveur :9094"]
+
+    interaction -->|"la formation existe ?"| catalog
+    reco -->|"profil de l'étudiant"| user
+    reco -->|"catalogue actif"| catalog
+    reco -->|"consultations, notes,<br/>favoris, feedbacks"| inter
+    analytics -->|"nombre d'étudiants"| user
+    analytics -->|"formations et titres"| catalog
+    analytics -->|"statistiques d'activité"| inter
+    analytics -->|"formations recommandées"| recos

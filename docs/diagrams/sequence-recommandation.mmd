@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor E as Étudiant
+    participant A as Angular
+    participant G as api-gateway
+    participant R as recommendation-service
+    participant U as user-service
+    participant C as catalog-service
+    participant I as interaction-service
+    participant DB as reco_db
+
+    E->>A: « Ne me convient pas »
+    A->>G: PUT /api/interactions/feedbacks/{id}
+    G->>I: JWT vérifié, rôle ETUDIANT
+    I->>C: gRPC GetFormationsByIds
+    I-->>A: feedback enregistré
+    A->>G: GET /api/recommendations/me
+    G->>R: JWT vérifié
+    R->>U: gRPC GetStudentProfile
+    R->>C: gRPC ListActiveFormations
+    R->>I: gRPC GetUserInteractions, GetFormationRatings
+    Note over R: TF-IDF, similarité cosinus,<br/>bonus et pénalités, classement
+    R->>DB: enregistre la liste
+    R-->>A: scores, détails et mots communs
+    A-->>E: liste mise à jour

@@ -1,0 +1,20 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: native        # configuration lue sur le disque (dossier config-repo/)
+  cloud:
+    config:
+      server:
+        native:
+          # chemins relatifs au dossier de lancement : module, backend/ ou racine du projet
+          search-locations: ${CONFIG_REPO:file:../../config-repo/,file:../config-repo/,file:./config-repo/}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

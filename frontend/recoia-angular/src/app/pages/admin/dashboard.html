@@ -1,0 +1,60 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>Activité de la plateforme, calculée à partir des données actuelles.</p>
+    </div>
+    <div class="actions">
+      <button mat-stroked-button type="button" [disabled]="refreshing()" (click)="refreshRecommendations()">
+        <mat-icon>autorenew</mat-icon> {{ refreshing() ? 'Calcul en cours…' : 'Recalculer les recommandations' }}
+      </button>
+      <a mat-flat-button routerLink="/admin/formations/nouvelle"><mat-icon>add</mat-icon> Nouvelle formation</a>
+    </div>
+  </div>
+
+  <app-state-view [loading]="stats.loading()" [error]="stats.error()" (retry)="stats.load()">
+    @if (stats.data(); as data) {
+      @let s = data.platformStats;
+      <div class="tiles">
+        <app-stat-tile icon="groups" label="Étudiants inscrits" [value]="s.totalStudents" />
+        <app-stat-tile icon="school" label="Formations actives" [value]="s.totalFormations" />
+        <app-stat-tile icon="visibility" label="Consultations" [value]="s.totalConsultations" />
+        <app-stat-tile icon="favorite" label="Favoris" [value]="s.totalFavorites" />
+        <app-stat-tile icon="star" [label]="'Note moyenne (' + s.totalRatings + ' notes)'"
+                       [value]="(s.averageRating | number: '1.1-1') ?? '0'" />
+        <app-stat-tile icon="auto_awesome" label="Recommandations actives" [value]="s.totalRecommendations" />
+        <app-stat-tile icon="speed" label="Score moyen"
+                       [value]="((s.averageRecommendationScore * 100) | number: '1.0-0') + ' %'" />
+        <app-stat-tile icon="check_circle" label="Taux d'acceptation"
+                       [value]="((s.acceptanceRate * 100) | number: '1.0-0') + ' %'" />
+      </div>
+
+      <section class="panel">
+        <h2>Réponses des étudiants aux recommandations</h2>
+        <app-donut-chart [segments]="segments(s)" caption="réponses" />
+      </section>
+
+      <div class="grid-two">
+        <section class="panel">
+          <h2>Formations les plus consultées</h2>
+          <app-bar-chart title="Formations les plus consultées" unit="vues" [items]="bars(data.topViewedFormations)" />
+        </section>
+        <section class="panel">
+          <h2>Formations les plus recommandées</h2>
+          <app-bar-chart title="Formations les plus recommandées" unit="fois" color="var(--amber)"
+                         [items]="bars(data.topRecommendedFormations)" />
+        </section>
+        <section class="panel">
+          <h2>Les plus acceptées (« Me convient »)</h2>
+          <app-bar-chart title="Formations les plus acceptées" unit="avis" color="var(--teal)"
+                         [items]="bars(data.acceptedRecommendations)" />
+        </section>
+        <section class="panel">
+          <h2>Les plus rejetées (« Ne me convient pas »)</h2>
+          <app-bar-chart title="Formations les plus rejetées" unit="avis" color="var(--rose)"
+                         [items]="bars(data.rejectedRecommendations)" />
+        </section>
+      </div>
+    }
+  </app-state-view>
+</div>

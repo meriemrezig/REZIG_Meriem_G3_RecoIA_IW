@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+recoia:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/api/auth/**,/api/users/**
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - Path=/api/catalog/**
+            - id: interaction-service
+              uri: lb://interaction-service
+              predicates:
+                - Path=/api/interactions/**
+            - id: recommendation-service
+              uri: lb://recommendation-service
+              predicates:
+                - Path=/api/recommendations/**
+            - id: analytics-graphql
+              uri: lb://analytics-service
+              predicates:
+                - Path=/api/analytics/graphql
+              filters:
+                - SetPath=/graphql

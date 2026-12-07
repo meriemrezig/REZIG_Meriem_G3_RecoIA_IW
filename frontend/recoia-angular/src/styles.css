@@ -1,0 +1,58 @@
+/* ---------- Jetons de design ---------- */
+:root {
+  --ink: #181c46;          /* encre indigo : texte et navigation */
+  --ink-soft: #545a82;
+  --blue: #3a3fd1;         /* vecteur « profil », actions */
+  --amber: #f2a100;        /* vecteur « formation », pertinence */
+  --teal: #0b7f70;         /* accepté */
+  --rose: #b8324c;         /* rejeté, erreurs */
+  --paper: #f2f4fb;
+  --card: #ffffff;
+  --line: #dde1f0;
+  --display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --body: 'Instrument Sans Variable', system-ui, sans-serif;
+  --radius-s: 6px;
+  --radius-l: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.55; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0 0 .5rem; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0 0 .75rem; max-width: 72ch; }
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- Mise en page ---------- */
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+.page-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+.page-head p { color: var(--ink-soft); margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 22px; }
+.panel + .panel { margin-top: 20px; }
+.grid-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.grid-two { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); align-items: start; }
+.grid-two > .panel + .panel { margin-top: 0; }
+.stack { display: grid; gap: 16px; }
+.muted { color: var(--ink-soft); }
+
+/* ---------- Formulaires ---------- */
+.form-grid { display: grid; align-items: start; gap: 4px 16px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.form-grid .wide { grid-column: 1 / -1; }
+mat-form-field { width: 100%; }
+fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+legend { font-family: var(--display); font-size: 1.15rem; font-weight: 700; padding: 0; margin-bottom: 12px; }
+.form-error { background: #fdeef1; color: var(--rose); border-radius: var(--radius-s); padding: 10px 14px; margin-bottom: 16px; }
+
+/* ---------- Étiquettes ---------- */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.tag { background: #eceefc; color: var(--ink); border-radius: var(--radius-s); padding: 2px 9px; font-size: .82rem; }
+.tag.match { background: #fff0cc; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.table-scroll { overflow-x: auto; }
+
+@media (max-width: 640px) { .page { padding: 20px 16px 48px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

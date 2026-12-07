@@ -1,0 +1,64 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Bonjour {{ profile.data()?.firstName }}</h1>
+      <p>Voici où en est votre parcours.</p>
+    </div>
+    <a mat-flat-button routerLink="/espace/catalogue">Parcourir le catalogue</a>
+  </div>
+
+  <div class="tiles">
+    @for (counter of counters(); track counter.label) {
+      <app-stat-tile [icon]="counter.icon" [label]="counter.label" [value]="counter.value" />
+    }
+  </div>
+
+  @if (profile.data(); as user) {
+    @let state = completeness(user);
+    @if (state.percent < 100) {
+      <div class="panel completeness">
+        <h2>Profil complété à {{ state.percent }} %</h2>
+        <mat-progress-bar mode="determinate" [value]="state.percent" aria-label="Complétude du profil" />
+        <p>Ajoutez : {{ state.missing.join(', ') }}. Vos recommandations seront plus précises.</p>
+        <a mat-stroked-button routerLink="/espace/profil">Compléter mon profil</a>
+      </div>
+    }
+  }
+
+  <section aria-labelledby="pour-vous">
+    <div class="page-head">
+      <h2 id="pour-vous">Vos trois meilleures recommandations</h2>
+      <a mat-button routerLink="/espace/recommandations">Voir toutes les recommandations</a>
+    </div>
+    <app-state-view [loading]="recommendations.loading()" [error]="recommendations.error()" (retry)="recommendations.load()">
+      <div class="stack">
+        @for (item of recommendations.data()?.items; track item.formation.id) {
+          <app-recommendation-card [recommendation]="item" (changed)="refreshRecommendations()" />
+        } @empty {
+          <app-empty-state icon="auto_awesome" title="Aucune recommandation pour le moment">
+            Renseignez vos compétences et centres d'intérêt dans votre profil.
+          </app-empty-state>
+        }
+      </div>
+    </app-state-view>
+  </section>
+
+  <section aria-labelledby="recentes">
+    <h2 id="recentes">Consultées récemment</h2>
+    <app-state-view [loading]="activity.loading()" [error]="activity.error()" (retry)="activity.load()">
+      <div class="grid-cards">
+        @for (entry of activity.data(); track entry.formation.id) {
+          <div class="recent">
+            <app-formation-card [formation]="entry.formation" />
+            <p class="muted viewed-at">Consultée le {{ entry.viewedAt | date: 'd MMMM à HH:mm' }}</p>
+          </div>
+        }
+      </div>
+      @if (activity.data()?.length === 0) {
+        <app-empty-state icon="history" title="Aucune consultation">
+          Les formations que vous ouvrez apparaîtront ici.
+        </app-empty-state>
+      }
+    </app-state-view>
+  </section>
+</div>

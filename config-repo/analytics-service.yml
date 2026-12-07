@@ -1,0 +1,28 @@
+server:
+  port: 8085
+
+spring:
+  datasource:
+    url: ${ANALYTICS_DB_URL:jdbc:postgresql://localhost:5432/analytics_db}
+    username: ${DB_USERNAME:recoia}
+    password: ${DB_PASSWORD:recoia}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none      # le schéma est géré par database/init/*.sql
+  graphql:
+    graphiql:
+      enabled: true
+
+recoia:
+  analytics:
+    # capture quotidienne des indicateurs (à 1 h du matin)
+    snapshot-cron: "0 0 1 * * *"
+  grpc:
+    client:
+      user: ${GRPC_USER_ADDRESS:localhost:9091}
+      catalog: ${GRPC_CATALOG_ADDRESS:localhost:9092}
+      interaction: ${GRPC_INTERACTION_ADDRESS:localhost:9093}
+      recommendation: ${GRPC_RECOMMENDATION_ADDRESS:localhost:9094}

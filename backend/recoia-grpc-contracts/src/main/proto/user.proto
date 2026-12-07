@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package recoia;
+
+import "common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.user";
+
+// Exposé par user-service (port 9091)
+service UserGrpcService {
+  rpc GetStudentProfile (UserIdRequest) returns (StudentProfileMessage);
+  rpc ListStudentIds (EmptyRequest) returns (StudentIdsResponse);
+  rpc CountStudents (EmptyRequest) returns (CountResponse);
+}
+
+message StudentProfileMessage {
+  int64 user_id = 1;
+  repeated string skills = 2;
+  repeated string interests = 3;
+  repeated string preferred_categories = 4;
+  string field_of_study = 5;
+  string academic_background = 6;
+  string goal = 7;
+  string level = 8;               // vide si non renseigné
+  string preferred_modality = 9;  // vide si non renseigné
+  int32 max_duration_hours = 10;  // 0 si non renseigné
+}
+
+message StudentIdsResponse {
+  repeated int64 user_ids = 1;
+}

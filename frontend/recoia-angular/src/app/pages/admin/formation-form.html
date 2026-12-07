@@ -1,0 +1,112 @@
+<div class="page narrow">
+  <a mat-button routerLink="/admin/formations"><mat-icon>arrow_back</mat-icon> Formations</a>
+  <div class="page-head">
+    <h1>{{ editing() ? 'Modifier la formation' : 'Nouvelle formation' }}</h1>
+  </div>
+
+  <app-state-view [loading]="formation.loading()" [error]="formation.error()" (retry)="formation.load()">
+    <form class="panel" [formGroup]="form" (ngSubmit)="save()">
+      <fieldset>
+        <legend>Contenu</legend>
+        <mat-form-field appearance="outline">
+          <mat-label>Titre</mat-label>
+          <input matInput formControlName="title" maxlength="200">
+          <mat-error>Le titre est obligatoire</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput formControlName="description" rows="5" maxlength="4000"></textarea>
+          <mat-hint>Le moteur de recommandation analyse ce texte</mat-hint>
+          <mat-error>La description est obligatoire</mat-error>
+        </mat-form-field>
+        <app-tag-input label="Mots-clés" placeholder="Python, machine learning"
+                       [tags]="form.controls.keywords.value" (tagsChange)="setKeywords($event)" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Classement et organisation</legend>
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>Catégorie</mat-label>
+            <mat-select formControlName="categoryId">
+              @for (category of categories.data(); track category.id) {
+                <mat-option [value]="category.id">{{ category.name }}</mat-option>
+              }
+            </mat-select>
+            <mat-error>La catégorie est obligatoire</mat-error>
+          </mat-form-field>
+          <div class="new-category">
+            <mat-form-field appearance="outline">
+              <mat-label>Autre catégorie</mat-label>
+              <input matInput maxlength="100" [value]="newCategory()" (input)="newCategory.set($any($event.target).value)"
+                     (keydown.enter)="$event.preventDefault(); addCategory()">
+            </mat-form-field>
+            <button mat-stroked-button type="button" [disabled]="!newCategory().trim()" (click)="addCategory()">Ajouter</button>
+          </div>
+          <mat-form-field appearance="outline">
+            <mat-label>Niveau</mat-label>
+            <mat-select formControlName="level">
+              @for (option of levels; track option[0]) { <mat-option [value]="option[0]">{{ option[1] }}</mat-option> }
+            </mat-select>
+            <mat-error>Le niveau est obligatoire</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Modalité</mat-label>
+            <mat-select formControlName="modality">
+              @for (option of modalities; track option[0]) { <mat-option [value]="option[0]">{{ option[1] }}</mat-option> }
+            </mat-select>
+            <mat-error>La modalité est obligatoire</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Durée (heures)</mat-label>
+            <input matInput type="number" formControlName="durationHours" min="1" max="2000">
+            <mat-error>Entre 1 et 2000 heures</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Établissement</mat-label>
+            <input matInput formControlName="provider" maxlength="160">
+            <mat-error>L'établissement est obligatoire</mat-error>
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Langue</mat-label>
+            <input matInput formControlName="language" maxlength="40">
+            <mat-error>La langue est obligatoire</mat-error>
+          </mat-form-field>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Image et vidéo</legend>
+        <div class="image">
+          <img [src]="form.controls.imageUrl.value | media" alt="Aperçu de l'image de la formation">
+          <div>
+            <input #picker type="file" accept="image/png,image/jpeg,image/webp" hidden (change)="upload($event)">
+            <button mat-stroked-button type="button" [disabled]="uploading()" (click)="picker.click()">
+              <mat-icon>image</mat-icon> {{ uploading() ? 'Envoi…' : 'Choisir une image' }}
+            </button>
+            <p class="muted">PNG, JPEG ou WebP, 5 Mo au plus.</p>
+          </div>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse de l'image</mat-label>
+          <input matInput formControlName="imageUrl" maxlength="500">
+          <mat-error>Saisissez une adresse http(s) ou un chemin commençant par /</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Adresse de la vidéo (facultatif)</mat-label>
+          <input matInput formControlName="videoUrl" maxlength="500">
+          <mat-hint>Exemple : /videos/presentation.mp4</mat-hint>
+          <mat-error>Saisissez une adresse http(s) ou un chemin commençant par /</mat-error>
+        </mat-form-field>
+      </fieldset>
+
+      @if (error()) { <p class="form-error" role="alert">{{ error() }}</p> }
+      <div class="actions">
+        <button mat-flat-button type="submit" [disabled]="saving() || uploading()">
+          {{ editing() ? 'Enregistrer les modifications' : 'Ajouter la formation' }}
+        </button>
+        <a mat-button routerLink="/admin/formations">Annuler</a>
+      </div>
+    </form>
+  </app-state-view>
+</div>

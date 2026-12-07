@@ -1,0 +1,32 @@
+# Tests : base H2 en mémoire, sans config-service ni Eureka.
+spring:
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+  datasource:
+    url: jdbc:h2:mem:recommendationtest;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+
+eureka:
+  client:
+    enabled: false
+
+recoia:
+  jwt:
+    secret: secret-de-test-0123456789-0123456789-abcdef
+    expiration-minutes: 60
+  grpc:
+    token: jeton-de-test
+    server:
+      port: 0
+    client:
+      user: localhost:1
+      catalog: localhost:1
+      interaction: localhost:1

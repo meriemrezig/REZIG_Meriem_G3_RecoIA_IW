@@ -1,0 +1,58 @@
+"Indicateurs globaux de la plateforme, collectés en direct par gRPC"
+type PlatformStats {
+  totalStudents: Int!
+  totalFormations: Int!
+  totalConsultations: Int!
+  totalFavorites: Int!
+  totalRatings: Int!
+  averageRating: Float!
+  totalRecommendations: Int!
+  averageRecommendationScore: Float!
+  acceptedRecommendations: Int!
+  rejectedRecommendations: Int!
+  acceptanceRate: Float!
+}
+
+type FormationStat {
+  formationId: ID!
+  title: String!
+  category: String!
+  count: Int!
+}
+
+type CategoryStat {
+  category: String!
+  formations: Int!
+  consultations: Int!
+}
+
+type StatsSnapshot {
+  capturedAt: String!
+  totalStudents: Int!
+  totalFormations: Int!
+  totalConsultations: Int!
+  totalFavorites: Int!
+  totalRatings: Int!
+  averageRating: Float!
+  acceptedRecommendations: Int!
+  rejectedRecommendations: Int!
+}
+
+type Query {
+  platformStats: PlatformStats!
+  totalStudents: Int!
+  totalFormations: Int!
+  topViewedFormations(limit: Int = 5): [FormationStat!]!
+  topRecommendedFormations(limit: Int = 5): [FormationStat!]!
+  "Formations les plus souvent jugées « Me convient »"
+  acceptedRecommendations(limit: Int = 5): [FormationStat!]!
+  "Formations les plus souvent jugées « Ne me convient pas »"
+  rejectedRecommendations(limit: Int = 5): [FormationStat!]!
+  categoryStats: [CategoryStat!]!
+  statsHistory(days: Int = 90): [StatsSnapshot!]!
+}
+
+type Mutation {
+  "Enregistre l'état actuel des indicateurs dans analytics_db"
+  captureSnapshot: StatsSnapshot!
+}

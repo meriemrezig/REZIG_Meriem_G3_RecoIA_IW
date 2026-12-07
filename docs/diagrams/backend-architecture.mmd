@@ -1,0 +1,30 @@
+flowchart TB
+    web["Application Angular :4200"]
+    gw["api-gateway :8080<br/>routage, CORS, JWT, rôles"]
+    config["config-service :8888<br/>lit config-repo/"]
+    eureka["discovery-service :8761<br/>annuaire Eureka"]
+
+    web -->|"REST et GraphQL, HTTP + JWT"| gw
+    gw -. "configuration" .-> config
+    gw -. "découverte lb://" .-> eureka
+
+    user["user-service<br/>REST 8081, gRPC 9091"]
+    catalog["catalog-service<br/>REST 8082, gRPC 9092"]
+    interaction["interaction-service<br/>REST 8083, gRPC 9093"]
+    reco["recommendation-service<br/>REST 8084, gRPC 9094<br/>moteur TF-IDF"]
+    analytics["analytics-service<br/>GraphQL 8085"]
+
+    gw -->|"/api/auth<br/>/api/users"| user
+    gw -->|"/api/catalog"| catalog
+    gw -->|"/api/interactions"| interaction
+    gw -->|"/api/recommendations"| reco
+    gw -->|"/api/analytics/graphql"| analytics
+
+    user --> db1[("user_db")]
+    catalog --> db2[("catalog_db")]
+    interaction --> db3[("interaction_db")]
+    reco --> db4[("reco_db")]
+    analytics --> db5[("analytics_db")]
+
+    legende["Les cinq microservices métier lisent aussi leur configuration<br/>sur config-service et s'enregistrent sur discovery-service.<br/>Leurs échanges internes passent par gRPC (voir le second schéma)."]
+    db3 ~~~ legende

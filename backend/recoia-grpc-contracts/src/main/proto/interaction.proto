@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package recoia;
+
+import "common.proto";
+
+option java_multiple_files = true;
+option java_package = "com.recoia.grpc.interaction";
+
+// Exposé par interaction-service (port 9093)
+service InteractionGrpcService {
+  rpc GetUserInteractions (UserIdRequest) returns (UserInteractionsResponse);
+  rpc GetFormationRatings (EmptyRequest) returns (FormationRatingsResponse);
+  rpc GetGlobalStats (LimitRequest) returns (InteractionStatsResponse);
+}
+
+message RatingMessage {
+  int64 formation_id = 1;
+  int32 score = 2;
+}
+
+message FeedbackMessage {
+  int64 formation_id = 1;
+  bool liked = 2;
+}
+
+message UserInteractionsResponse {
+  repeated FormationCount consultations = 1;
+  repeated int64 favorite_ids = 2;
+  repeated RatingMessage ratings = 3;
+  repeated FeedbackMessage feedbacks = 4;
+}
+
+message FormationRating {
+  int64 formation_id = 1;
+  double average = 2;
+  int64 count = 3;
+}
+
+message FormationRatingsResponse {
+  repeated FormationRating ratings = 1;
+}
+
+message InteractionStatsResponse {
+  int64 total_consultations = 1;
+  int64 total_favorites = 2;
+  int64 total_ratings = 3;
+  double average_rating = 4;
+  int64 accepted_count = 5;
+  int64 rejected_count = 6;
+  repeated FormationCount most_viewed = 7;
+  repeated FormationCount most_accepted = 8;
+  repeated FormationCount most_rejected = 9;
+}

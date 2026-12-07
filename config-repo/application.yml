@@ -1,0 +1,32 @@
+# Configuration partagée par tous les microservices.
+# Les valeurs ${VARIABLE:defaut} peuvent être surchargées par des variables d'environnement.
+recoia:
+  jwt:
+    # secret HMAC (32 caractères minimum) - valeur de développement uniquement
+    secret: ${JWT_SECRET:recoia-dev-secret-a-remplacer-en-production-2026}
+    expiration-minutes: 240
+  grpc:
+    # jeton partagé qui authentifie les appels entre microservices
+    token: ${GRPC_TOKEN:recoia-dev-internal-grpc-token}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    registry-fetch-interval-seconds: 5
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOST:localhost}
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 15
+
+spring:
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

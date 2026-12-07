@@ -1,0 +1,63 @@
+### Fichier pour l'extension VS Code « REST Client » : cliquer sur « Send Request ».
+@gateway = http://localhost:8080
+
+### Connexion étudiant
+# @name etudiant
+POST {{gateway}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "data@recoia.dz", "password": "Etudiant@2026" }
+
+### Connexion administrateur
+# @name admin
+POST {{gateway}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "admin@recoia.dz", "password": "Admin@2026" }
+
+### Profil
+GET {{gateway}}/api/users/me
+Authorization: Bearer {{etudiant.response.body.token}}
+
+### Recherche dans le catalogue
+GET {{gateway}}/api/catalog/formations?search=python&page=0&size=5
+Authorization: Bearer {{etudiant.response.body.token}}
+
+### Recommandations (appels gRPC internes : user, catalog, interaction)
+GET {{gateway}}/api/recommendations/me?limit=5
+Authorization: Bearer {{etudiant.response.body.token}}
+
+### « Ne me convient pas » sur la formation 8, puis relancer la requête précédente
+PUT {{gateway}}/api/interactions/feedbacks/8
+Authorization: Bearer {{etudiant.response.body.token}}
+Content-Type: application/json
+
+{ "liked": false }
+
+### Favori
+PUT {{gateway}}/api/interactions/favorites/3
+Authorization: Bearer {{etudiant.response.body.token}}
+
+### Note
+PUT {{gateway}}/api/interactions/ratings/3
+Authorization: Bearer {{etudiant.response.body.token}}
+Content-Type: application/json
+
+{ "score": 5, "comment": "Très clair" }
+
+### Tableau de bord GraphQL (administrateur)
+POST {{gateway}}/api/analytics/graphql
+Authorization: Bearer {{admin.response.body.token}}
+Content-Type: application/json
+
+{ "query": "{ platformStats { totalStudents totalFormations acceptedRecommendations rejectedRecommendations } topViewedFormations(limit: 5) { title count } }" }
+
+### Doit répondre 403 : un étudiant n'a pas accès aux statistiques
+POST {{gateway}}/api/analytics/graphql
+Authorization: Bearer {{etudiant.response.body.token}}
+Content-Type: application/json
+
+{ "query": "{ totalStudents }" }
+
+### Doit répondre 401 : sans jeton
+GET {{gateway}}/api/users/me

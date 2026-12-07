@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${CATALOG_DB_URL:jdbc:postgresql://localhost:5432/catalog_db}
+    username: ${DB_USERNAME:recoia}
+    password: ${DB_PASSWORD:recoia}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none      # le schéma est géré par database/init/*.sql
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+recoia:
+  storage:
+    directory: ${UPLOAD_DIR:uploads}   # images envoyées par l'administrateur
+  grpc:
+    server:
+      port: 9092

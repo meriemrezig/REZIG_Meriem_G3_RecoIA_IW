@@ -1,0 +1,58 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Gestion des formations</h1>
+      <p aria-live="polite">{{ result.data()?.totalElements ?? 0 }} formation(s)</p>
+    </div>
+    <div class="actions">
+      <a mat-stroked-button routerLink="/admin/import"><mat-icon>upload_file</mat-icon> Importer</a>
+      <a mat-flat-button routerLink="/admin/formations/nouvelle"><mat-icon>add</mat-icon> Nouvelle formation</a>
+    </div>
+  </div>
+
+  <app-formation-filters [categories]="categories.data() ?? []" (filtersChange)="applyFilters($event)" />
+
+  <app-state-view [loading]="result.loading()" [error]="result.error()" (retry)="result.load()">
+    <div class="table-scroll">
+      <table mat-table [dataSource]="result.data()?.content ?? []">
+        <ng-container matColumnDef="title">
+          <th mat-header-cell *matHeaderCellDef>Formation</th>
+          <td mat-cell *matCellDef="let f">
+            <div class="title"><img [src]="f.imageUrl | media" alt=""> {{ f.title }}</div>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="category">
+          <th mat-header-cell *matHeaderCellDef>Catégorie</th>
+          <td mat-cell *matCellDef="let f">{{ f.categoryName }}</td>
+        </ng-container>
+        <ng-container matColumnDef="level">
+          <th mat-header-cell *matHeaderCellDef>Niveau</th>
+          <td mat-cell *matCellDef="let f">{{ levelOf(f) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="modality">
+          <th mat-header-cell *matHeaderCellDef>Modalité</th>
+          <td mat-cell *matCellDef="let f">{{ modalityOf(f) }}</td>
+        </ng-container>
+        <ng-container matColumnDef="duration">
+          <th mat-header-cell *matHeaderCellDef>Durée</th>
+          <td mat-cell *matCellDef="let f">{{ f.durationHours }} h</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">Actions</span></th>
+          <td mat-cell *matCellDef="let f" class="row-actions">
+            <a mat-icon-button [routerLink]="['/admin/formations', f.id, 'modifier']" matTooltip="Modifier"
+               [attr.aria-label]="'Modifier ' + f.title"><mat-icon>edit</mat-icon></a>
+            <button mat-icon-button type="button" (click)="remove(f)" matTooltip="Supprimer"
+                    [attr.aria-label]="'Supprimer ' + f.title"><mat-icon>delete</mat-icon></button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+        <tr class="mat-row" *matNoDataRow><td class="mat-cell" [attr.colspan]="columns.length">Aucune formation ne correspond.</td></tr>
+      </table>
+    </div>
+  </app-state-view>
+
+  <mat-paginator [length]="result.data()?.totalElements ?? 0" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+                 [pageSizeOptions]="[10, 25, 50]" (page)="paginate($event)" aria-label="Pages des formations" />
+</div>

@@ -1,0 +1,83 @@
+<div class="page">
+  <a mat-button routerLink="/espace/catalogue"><mat-icon>arrow_back</mat-icon> Catalogue</a>
+
+  <app-state-view [loading]="formation.loading()" [error]="formation.error()" (retry)="formation.load()">
+    @if (formation.data(); as f) {
+      <div class="layout">
+        <article class="panel">
+          @if (f.videoUrl) {
+            @if (f.videoUrl.startsWith('/') ) {
+              <video controls preload="metadata" [poster]="f.imageUrl | media" [src]="f.videoUrl | media">
+                Votre navigateur ne lit pas les vidéos.
+              </video>
+            } @else {
+              <img class="cover" [src]="f.imageUrl | media" alt="">
+              <p><a [href]="f.videoUrl" target="_blank" rel="noopener noreferrer">Voir la vidéo de présentation</a></p>
+            }
+          } @else {
+            <img class="cover" [src]="f.imageUrl | media" alt="">
+          }
+          <span class="category">{{ f.categoryName }}</span>
+          <h1>{{ f.title }}</h1>
+          <p class="muted">Proposée par {{ f.provider }}</p>
+          <p class="description">{{ f.description }}</p>
+          <dl>
+            <div><dt>Niveau</dt><dd>{{ levels[f.level] }}</dd></div>
+            <div><dt>Modalité</dt><dd>{{ modalities[f.modality] }}</dd></div>
+            <div><dt>Durée</dt><dd>{{ f.durationHours }} heures</dd></div>
+            <div><dt>Langue</dt><dd>{{ f.language }}</dd></div>
+          </dl>
+          <ul class="tags" aria-label="Mots-clés">
+            @for (keyword of f.keywords; track keyword) { <li class="tag">{{ keyword }}</li> }
+          </ul>
+        </article>
+
+        <aside>
+          <div class="panel stack">
+            <h2>Votre avis</h2>
+            <div class="favorite"><app-favorite-button [formationId]="f.id" /> Favori</div>
+            <app-feedback-buttons [formationId]="f.id" />
+            <div>
+              <app-star-rating [value]="score()" (rated)="score.set($event)" />
+              <mat-form-field appearance="outline">
+                <mat-label>Commentaire (facultatif)</mat-label>
+                <textarea matInput rows="3" maxlength="500" [value]="comment()"
+                          (input)="comment.set($any($event.target).value)"></textarea>
+              </mat-form-field>
+              <div class="actions">
+                <button mat-flat-button type="button" [disabled]="!score() || saving()" (click)="saveRating()">
+                  Enregistrer ma note
+                </button>
+                @if (myRating()) {
+                  <button mat-button type="button" [disabled]="saving()" (click)="removeRating()">Supprimer ma note</button>
+                }
+              </div>
+            </div>
+            @if (summary.data(); as s) {
+              <p class="muted">
+                @if (s.count) { Moyenne : {{ s.average | number: '1.1-1' }} sur 5 ({{ s.count }} avis) }
+                @else { Pas encore d'avis sur cette formation. }
+              </p>
+            }
+          </div>
+
+          <div class="panel">
+            <h2>Formations proches</h2>
+            <app-state-view [loading]="similar.loading()" [error]="similar.error()" (retry)="similar.load()">
+              <ul class="similar">
+                @for (item of similar.data(); track item.formation.id) {
+                  <li>
+                    <a [routerLink]="['/espace/formations', item.formation.id]">{{ item.formation.title }}</a>
+                    <span class="muted">Proximité du contenu : {{ (item.score * 100).toFixed(0) }} %</span>
+                  </li>
+                } @empty {
+                  <li class="muted">Aucune formation proche.</li>
+                }
+              </ul>
+            </app-state-view>
+          </div>
+        </aside>
+      </div>
+    }
+  </app-state-view>
+</div>
